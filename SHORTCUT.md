@@ -16,12 +16,12 @@ Never put the token in this repo or share the shortcut with the token in it.
 
 In the Shortcuts app, tap **+** and name it `Skicka recept`. Tap the info button (ⓘ) and turn on **Show in Share Sheet**. Set the accepted types to **Text** and **PDFs** only.
 
-Add these actions in order. Words in `[brackets]` are variables that you pick, not text that you type.
+Add these actions in order. Words in `[brackets]` are variable bubbles: pick them from the bar above the keyboard, or with **Select Variable**. Never type the brackets.
 
 | # | Action | Settings |
 |---|---|---|
 | 1 | **Text** | Paste the token. Then **Set Variable** `Token` |
-| 2 | **Format Date** | `[Current Date]`, Custom: `yyyyMMdd-HHmmss`. Then **Set Variable** `ID` |
+| 2 | **Text** | Only `[Current Date]`. Tap the bubble and set Date Format to Custom: `yyyyMMdd-HHmmss`. Then **Set Variable** `ID` to this Text, not the one with the token |
 | 3 | **Ask for Input** | Text, prompt `Namn?`, default answer: `[Shortcut Input]` → Name. Then **Set Variable** `Namn` |
 | 4 | **Get Contents of URL** | `https://raw.githubusercontent.com/solrankos/ipad_recept/main/taggar.txt` |
 | 5 | **Split Text** | `[Contents of URL]` by New Lines |
@@ -36,15 +36,15 @@ Inside **If** (PDF):
 |---|---|---|
 | 10 | **Base64 Encode** | `[Shortcut Input]`, Line Breaks: None |
 | 11 | **Get Contents of URL** | See "Upload" below. The address ends in `.pdf`, and `content` is the result of step 10 |
-| 12 | **Get Dictionary Value** | Value for `content.path` in `[Contents of URL]` from step 11 |
+| 12 | **Get Dictionary Value** | Value for `content` in `[Contents of URL]` from step 11 |
 | 13 | **If** `[Dictionary Value]` does not have any value | **Show Alert** `[Contents of URL]` from step 11, then **Stop This Shortcut**. End If |
-| 14 | **Text** | The two lines under "Recipe file" below. Then **Set Variable** `Fil` |
+| 14 | **Text** | The two lines under "Recipe file" below. Then **Set Variable** `Fil` to this Text |
 
 Inside **Otherwise** (text):
 
 | # | Action | Settings |
 |---|---|---|
-| 15 | **Text** | The two lines under "Recipe file", an empty line, then `[Shortcut Input]`. Then **Set Variable** `Fil` |
+| 15 | **Text** | The two lines under "Recipe file", an empty line, then `[Shortcut Input]`. Then **Set Variable** `Fil` to this Text |
 
 After **End If**:
 
@@ -52,7 +52,7 @@ After **End If**:
 |---|---|---|
 | 16 | **Base64 Encode** | `[Fil]`, Line Breaks: None |
 | 17 | **Get Contents of URL** | See "Upload" below. The address ends in `.txt`, and `content` is the result of step 16 |
-| 18 | **Get Dictionary Value** | Value for `content.path` in `[Contents of URL]` from step 17 |
+| 18 | **Get Dictionary Value** | Value for `content` in `[Contents of URL]` from step 17 |
 | 19 | **If** `[Dictionary Value]` has any value | **Show Notification** `Receptet är skickat`. Otherwise: **Show Alert** `[Contents of URL]` from step 17. End If |
 
 ### Recipe file
@@ -64,14 +64,14 @@ Taggar: [Taggar]
 
 ### Upload
 
-- URL: `https://api.github.com/repos/solrankos/ipad_recept/contents/recept/[ID].pdf` (or `.txt`)
+- URL: `https://api.github.com/repos/solrankos/ipad_recept/contents/recept/[ID].pdf` (or `.txt`). Nothing goes after `.pdf` or `.txt`
 - Method: **PUT**
 - Headers:
   - `Authorization`: `Bearer [Token]`
   - `Accept`: `application/vnd.github+json`
 - Request Body: **JSON**, with two Text fields:
   - `message`: `Nytt recept`
-  - `content`: the Base64 Encoded result
+  - `content`: the `[Base64 Encoded]` result from the step just above the upload. There are two with the same name
 
 ## 3. Send a recipe
 
@@ -96,5 +96,6 @@ The repo is public, and deleted files remain in its history.
 ## If it fails
 
 - `Bad credentials`: the token is wrong or has expired.
-- `Resource not accessible by personal access token`: the token lacks Contents: Read and write.
+- `Resource not accessible by personal access token`: the token lacks Contents: Read and write, or is set to Public repositories instead of `ipad_recept`.
 - `Not Found`: the address is wrong, or the token doesn't cover this repo.
+- The recipe has a number instead of a name, or its text is missing: check `Fil` in steps 14–17.
