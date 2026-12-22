@@ -81,16 +81,22 @@ Taggar: [Taggar]
 
 The first time, iOS asks for permission to contact GitHub. Allow it.
 
-The recipe normally shows up within a minute or two. If it doesn't, reload the list on the kitchen iPad. Safari can show a saved copy for up to 10 minutes.
+The recipe normally shows up within a minute or two. If it doesn't, reload the list on the kitchen iPad. The iPad can show a saved copy for up to 10 minutes.
 
-## Delete from the web page
+## Install the web app
+
+Open https://solrankos.github.io/ipad_recept/ in Safari, then Share → **Add to Home Screen**. If you already have an icon from before, delete it first.
+
+Tap **Uppdatera** to fetch new recipes while the app is open.
+
+## Delete from the web app
 
 Do this once on each device you want to delete from:
 
 1. Create a separate token for the device, with the same settings as in part 1. You can then revoke one device without affecting the others.
-2. Open https://solrankos.github.io/ipad_recept/aktivera.html in Safari on the device, paste the token and tap **Spara**.
+2. Open the app from the home screen, tap **Aktivera borttagning** at the bottom, paste the token and tap **Spara**. The app and Safari don't share saved tokens, so do this in the app.
 
-The list now has a **Ta bort recept** button at the bottom. Anyone who uses that browser can delete recipes. To turn it off, open the same page and tap **Glöm nyckeln**, or revoke the token on GitHub.
+The list now has a **Ta bort recept** button at the bottom. Anyone who uses the app on that device can delete recipes. To turn it off, open the same page and tap **Glöm nyckeln**, or revoke the token on GitHub.
 
 Safari on newer iOS versions can clear the saved token if you haven't opened the page for a while. Then paste it again.
 

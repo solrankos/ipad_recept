@@ -72,6 +72,9 @@
 
   for (var i = 0; i < buttons.length; i++) buttons[i].addEventListener('click', select);
   search.addEventListener('input', update);
+  document.getElementById('refresh').addEventListener('click', function () {
+    location.reload();
+  });
 
   if (GitHub.getToken()) {
     for (var j = 0; j < items.length; j++) {
