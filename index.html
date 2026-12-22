@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Recept</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>Recept</h1>
+<input id="search" type="search" placeholder="Sök recept" aria-label="Sök recept" autocomplete="off">
+<div id="tags">
+<button type="button" data-tag="" aria-pressed="true">Alla</button>
+<button type="button" data-tag="Vardag" aria-pressed="false">Vardag</button>
+<button type="button" data-tag="Bakning" aria-pressed="false">Bakning</button>
+</div>
+<ul id="list">
+<li data-tags="Vardag"><a href="recept/test-pdf.pdf"><strong>Test-PDF: Ärtsoppa</strong><span>PDF · Vardag</span></a></li>
+<li data-tags="Vardag,Bakning"><a href="recept/pannkakor.html"><strong>Pannkakor</strong><span>Vardag, Bakning</span></a></li>
+</ul>
+<p id="empty" style="display:none">Inga recept hittades.</p>
+<script src="app.js"></script>
+</body>
+</html>
