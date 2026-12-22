@@ -30,7 +30,22 @@ INDEX = """<h1>Recept</h1>
 {items}
 </ul>
 <p id="empty" style="display:none">Inga recept hittades.</p>
+<button id="edit" class="button" type="button" style="display:none">Ta bort recept</button>
+<script src="github.js"></script>
 <script src="app.js"></script>"""
+
+ACTIVATE = """<a class="back" href="index.html">‹ Alla recept</a>
+<h1>Aktivera borttagning</h1>
+<p>Klistra in din GitHub-nyckel för att kunna ta bort recept från den här enheten. Nyckeln sparas bara i den här webbläsaren.</p>
+<form id="activate">
+<label for="token">GitHub-nyckel</label>
+<input id="token" type="password" autocomplete="off" autocapitalize="off" autocorrect="off">
+<button class="button" type="submit">Spara</button>
+<button id="forget" class="button" type="button" style="display:none">Glöm nyckeln</button>
+</form>
+<p id="status" role="status"></p>
+<script src="github.js"></script>
+<script src="aktivera.js"></script>"""
 
 RECIPE = """<a class="back" href="../index.html">‹ Alla recept</a>
 <h1>{title}</h1>
@@ -61,7 +76,8 @@ def list_item(recipe):
     tags = ", ".join(recipe["tags"])
     if recipe["pdf"]:
         tags = "PDF · " + tags if tags else "PDF"
-    return '<li data-tags="{}"><a href="recept/{}.{}"><strong>{}</strong><span>{}</span></a></li>'.format(
+    return '<li data-id="{}" data-tags="{}"><a href="recept/{}.{}"><strong>{}</strong><span>{}</span></a></li>'.format(
+        escape(recipe["stem"]),
         escape(",".join(recipe["tags"])),
         escape(recipe["stem"]),
         "pdf" if recipe["pdf"] else "html",
@@ -86,12 +102,15 @@ def main():
 
     shutil.rmtree(SITE, ignore_errors=True)
     (SITE / "recept").mkdir(parents=True)
-    for name in ("style.css", "app.js"):
+    for name in ("style.css", "app.js", "github.js", "aktivera.js"):
         shutil.copy(ROOT / name, SITE / name)
 
     buttons = [tag_button("", "Alla", "true")] + [tag_button(t, t, "false") for t in tags]
     body = INDEX.format(buttons="\n".join(buttons), items="\n".join(list_item(r) for r in recipes))
     (SITE / "index.html").write_text(PAGE.format(title="Recept", root="", body=body), encoding="utf-8")
+
+    page = PAGE.format(title="Aktivera borttagning", root="", body=ACTIVATE)
+    (SITE / "aktivera.html").write_text(page, encoding="utf-8")
 
     for recipe in recipes:
         target = SITE / "recept" / recipe["stem"]

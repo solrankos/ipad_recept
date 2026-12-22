@@ -14,3 +14,11 @@ a { color: inherit; }
 #list span, .meta { font-size: 18px; color: #625a4f; }
 .back { display: inline-block; padding: 10px 16px 10px 0; margin-bottom: 8px; }
 .text { font-size: 26px; white-space: pre-wrap; word-wrap: break-word; }
+.button, .remove { min-height: 48px; padding: 0 18px; font: inherit; font-size: 20px; color: inherit; background: #efe9dd; border: 0; border-radius: 10px; -webkit-appearance: none; }
+#edit { margin-top: 28px; }
+.remove { display: none; flex-shrink: 0; margin-left: 12px; color: #fff; background: #a3271b; }
+.remove:disabled { opacity: 0.6; }
+.editing li { display: flex; align-items: center; border-bottom: 1px solid #d8d0c2; }
+.editing a { flex: 1; min-width: 0; border-bottom: 0 !important; }
+.editing .remove { display: block; }
+#token { display: block; width: 100%; height: 56px; margin: 8px 0 16px; padding: 0 16px; font: inherit; border: 2px solid #8a8175; border-radius: 10px; -webkit-appearance: none; }
