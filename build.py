@@ -3,11 +3,13 @@ from html import escape
 from pathlib import Path
 
 import pypdfium2
+from markdown_it import MarkdownIt
 
 ROOT = Path(__file__).resolve().parent
 SOURCE = ROOT / "recept"
 SITE = ROOT / "_site"
 PAGE_WIDTH = 1536
+MARKDOWN = MarkdownIt("commonmark", {"html": False, "breaks": True}).disable("code")
 
 PAGE = """<!DOCTYPE html>
 <html lang="sv">
@@ -145,7 +147,7 @@ def main():
             shutil.copy(SOURCE / (recipe["stem"] + ".pdf"), str(target) + ".pdf")
             content = render_pdf(recipe["stem"])
         else:
-            content = '<div class="text">{}</div>'.format(escape(recipe["text"]))
+            content = '<div class="text">{}</div>'.format(MARKDOWN.render(recipe["text"]))
         body = RECIPE.format(
             title=escape(recipe["title"]),
             tags=escape(", ".join(recipe["tags"])),
